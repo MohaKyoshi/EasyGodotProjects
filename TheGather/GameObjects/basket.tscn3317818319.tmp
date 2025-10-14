@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://08r5niqlf5jm"]
+
+[ext_resource type="Texture2D" uid="uid://dylrkjtfvbah3" path="res://TheGather/Textures/Basket/basketbottom.png" id="1_30ifp"]
+[ext_resource type="Script" uid="uid://cqaufv2n65k2w" path="res://TheGather/Scripts/basket.gd" id="1_u85ow"]
+[ext_resource type="Texture2D" uid="uid://b3pe7nm0dg7dw" path="res://TheGather/Textures/Basket/basketTop.png" id="2_u85ow"]
+
+[node name="Basket" type="StaticBody2D"]
+script = ExtResource("1_u85ow")
+
+[node name="BottomImage" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, 1)
+texture = ExtResource("1_30ifp")
+
+[node name="TopImage" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, 1)
+texture = ExtResource("2_u85ow")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-36, -5, -23, -2, -1, 0, 24, -2, 36, -6, 36, 1, 31, 14, 20, 27, 10, 32, -12, 32, -22, 24, -32, 12, -36, 1)

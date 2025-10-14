@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://smh62uxxgosk"]
+
+[ext_resource type="Script" uid="uid://b0gmwqmwjwgkj" path="res://FlappyBird/Scripts/Bird.gd" id="1_nqnnh"]
+[ext_resource type="Texture2D" uid="uid://cmnkju00on7tc" path="res://FlappyBird/Texture/Bird/yellowbird-midflap.png" id="2_nqnnh"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_b4hcu"]
+radius = 14.035668
+
+[node name="Bird" type="CharacterBody2D"]
+script = ExtResource("1_nqnnh")
+
+[node name="Spriteimage" type="Sprite2D" parent="."]
+scale = Vector2(2, 2)
+texture = ExtResource("2_nqnnh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(2, 2)
+shape = SubResource("CircleShape2D_b4hcu")

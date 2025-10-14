@@ -1,0 +1,48 @@
+[gd_scene load_steps=5 format=3 uid="uid://csu6ihjcapxyr"]
+
+[ext_resource type="Texture2D" uid="uid://cwevqkiwx7ri6" path="res://FlappyBird/Texture/pipe-green.png" id="1_in3lu"]
+[ext_resource type="Script" uid="uid://btn4r02tc1oq0" path="res://FlappyBird/Scripts/pipe.gd" id="1_nl851"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nl851"]
+size = Vector2(51, 323)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_41ev6"]
+size = Vector2(18, 45)
+
+[node name="Piples" type="Node2D"]
+scale = Vector2(3, 3)
+script = ExtResource("1_nl851")
+
+[node name="UpperPipe" type="Area2D" parent="."]
+position = Vector2(0, -200)
+rotation = 3.1415927
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UpperPipe"]
+position = Vector2(0.5, 3)
+shape = SubResource("RectangleShape2D_nl851")
+
+[node name="Sprite2D" type="Sprite2D" parent="UpperPipe"]
+texture = ExtResource("1_in3lu")
+
+[node name="BottomPipe" type="Area2D" parent="."]
+position = Vector2(0, 200)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BottomPipe"]
+position = Vector2(0.5, 1.5)
+shape = SubResource("RectangleShape2D_nl851")
+
+[node name="Sprite2D" type="Sprite2D" parent="BottomPipe"]
+texture = ExtResource("1_in3lu")
+
+[node name="Point" type="Area2D" parent="."]
+scale = Vector2(0.7092408, 1.8399179)
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Point"]
+shape = SubResource("RectangleShape2D_41ev6")
+
+[connection signal="body_entered" from="UpperPipe" to="." method="_on_upper_pipe_body_entered"]
+[connection signal="body_entered" from="BottomPipe" to="." method="_on_bottom_pipe_body_entered"]
+[connection signal="body_entered" from="Point" to="." method="_on_point_body_entered"]

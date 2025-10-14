@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://bjcorldo2oki8"]
+
+[ext_resource type="Script" uid="uid://ck1bkmk88gdq1" path="res://TheGather/Scripts/DroppingObj.gd" id="1_gokj7"]
+[ext_resource type="Texture2D" uid="uid://bounorlmc081m" path="res://TheGather/Textures/Leaves/leave1.png" id="1_hg52t"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hg52t"]
+
+[node name="Leave" type="RigidBody2D"]
+collision_layer = 6
+collision_mask = 7
+mass = 0.1
+gravity_scale = 0.25
+script = ExtResource("1_gokj7")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(3, 3)
+texture = ExtResource("1_hg52t")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(3, 3)
+shape = SubResource("RectangleShape2D_hg52t")

@@ -1,0 +1,143 @@
+[gd_scene load_steps=8 format=3 uid="uid://dta6wa8x0rp38"]
+
+[ext_resource type="Texture2D" uid="uid://btac00vwsxbtl" path="res://FlappyBird/Texture/background-day.png" id="1_vk7l7"]
+[ext_resource type="Script" uid="uid://bm0i44p3v3eod" path="res://FlappyBird/Scripts/bg.gd" id="2_avhlg"]
+[ext_resource type="PackedScene" uid="uid://smh62uxxgosk" path="res://FlappyBird/bird.tscn" id="3_774ht"]
+[ext_resource type="Texture2D" uid="uid://c3olkxb6sh2og" path="res://FlappyBird/Texture/gameover.png" id="4_i014y"]
+[ext_resource type="Script" uid="uid://cqps7fd3j5g67" path="res://FlappyBird/Scripts/restart.gd" id="5_xpyp8"]
+[ext_resource type="Script" uid="uid://dwj4ckdauq7tp" path="res://FlappyBird/Scripts/pipeSpawner.gd" id="6_xamj2"]
+[ext_resource type="Script" uid="uid://cjxtaon1wjqh5" path="res://FlappyBird/blackscreen.gd" id="7_n1q2l"]
+
+[node name="FlappyBird" type="Node2D"]
+
+[node name="bg" type="Panel" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 3832.0
+offset_bottom = 2182.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("2_avhlg")
+metadata/_edit_lock_ = true
+
+[node name="TextureRect" type="TextureRect" parent="bg"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource("1_vk7l7")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="Bird" parent="." instance=ExtResource("3_774ht")]
+position = Vector2(871, 714)
+
+[node name="SpawnTime" type="Timer" parent="."]
+wait_time = 3.0
+autostart = true
+
+[node name="PipeSpawner" type="Node2D" parent="."]
+script = ExtResource("6_xamj2")
+
+[node name="Container" type="Panel" parent="."]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("7_n1q2l")
+
+[node name="black2" type="ColorRect" parent="Container"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0, 0, 0, 1)
+
+[node name="black" type="ColorRect" parent="Container"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0, 0, 0, 1)
+
+[node name="panelscore" type="Panel" parent="."]
+clip_children = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 3832.0
+offset_bottom = 2182.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("2_avhlg")
+typebg = 2
+metadata/_edit_lock_ = true
+
+[node name="score" type="Label" parent="panelscore"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -115.5
+offset_right = 115.5
+offset_bottom = 157.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 50
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="bg2" type="Panel" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 3827.0
+offset_bottom = 2195.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("2_avhlg")
+typebg = 2
+metadata/_edit_lock_ = true
+
+[node name="gameoverImage" type="TextureRect" parent="bg2"]
+texture_filter = 1
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -96.0
+offset_top = -21.0
+offset_right = 96.0
+offset_bottom = 21.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_i014y")
+stretch_mode = 3
+
+[node name="Button" type="Button" parent="bg2"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -2115.5
+offset_top = -726.5
+offset_right = -1932.5
+offset_bottom = -649.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_hover_color = Color(0.9137255, 0.76862746, 0.14117648, 1)
+theme_override_font_sizes/font_size = 50
+text = "Restart"
+flat = true
+icon_alignment = 1
+script = ExtResource("5_xpyp8")
+
+[connection signal="GameOverSignal" from="Bird" to="bg2" method="_on_bird_game_over_signal"]
+[connection signal="timeout" from="SpawnTime" to="PipeSpawner" method="_on_spawn_time_timeout"]
+[connection signal="pressed" from="bg2/Button" to="bg2/Button" method="_on_pressed"]

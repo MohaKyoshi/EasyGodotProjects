@@ -1,0 +1,33 @@
+[gd_scene load_steps=4 format=3 uid="uid://08r5niqlf5jm"]
+
+[ext_resource type="Texture2D" uid="uid://dylrkjtfvbah3" path="res://TheGather/Textures/Basket/basketbottom.png" id="1_30ifp"]
+[ext_resource type="Script" uid="uid://cqaufv2n65k2w" path="res://TheGather/Scripts/basket.gd" id="1_u85ow"]
+[ext_resource type="Texture2D" uid="uid://b3pe7nm0dg7dw" path="res://TheGather/Textures/Basket/basketTop.png" id="2_u85ow"]
+
+[node name="Basket" type="CharacterBody2D"]
+motion_mode = 1
+script = ExtResource("1_u85ow")
+
+[node name="TopImage" type="Sprite2D" parent="."]
+z_index = -1
+texture_filter = 1
+position = Vector2(0, 1)
+texture = ExtResource("2_u85ow")
+
+[node name="BottomImage" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, 1)
+texture = ExtResource("1_30ifp")
+
+[node name="CollBasket" type="CollisionPolygon2D" parent="."]
+position = Vector2(-7.3053837, 10.011715)
+polygon = PackedVector2Array(-28.694616, -15.011715, -25.694616, -15.011715, -25.694616, -9.011715, -22.694616, -0.011714935, -15.694616, 8.988285, 6.3053837, 19.988285, 25.305384, 15.988285, 35.30538, 2.988285, 40.30538, -7.011715, 40.30538, -16.011715, 43.30538, -16.011715, 43.30538, -9.011715, 38.30538, 3.988285, 27.305384, 16.988285, 17.305384, 21.988285, -4.6946163, 21.988285, -14.694616, 13.988285, -24.694616, 1.9882851, -28.694616, -8.011715)
+
+[node name="StaticBody2D" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 6
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D"]
+polygon = PackedVector2Array(-30, 10, 30, 10, 25, 17, 18, 26, -1, 30, -23, 19)
+
+[connection signal="body_entered" from="StaticBody2D" to="." method="_on_static_body_2d_body_entered"]

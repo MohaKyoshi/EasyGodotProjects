@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://bqd30vmfxofe8"]
+
+[ext_resource type="Script" uid="uid://ck1bkmk88gdq1" path="res://TheGather/Scripts/DroppingObj.gd" id="1_2bvxq"]
+[ext_resource type="Texture2D" uid="uid://bwa2n32x5tagj" path="res://TheGather/Textures/bomb.png" id="1_enqa1"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2bvxq"]
+radius = 31.0
+
+[node name="Bomb" type="RigidBody2D"]
+collision_layer = 6
+collision_mask = 7
+script = ExtResource("1_2bvxq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(3, 3)
+scale = Vector2(2, 2)
+shape = SubResource("CircleShape2D_2bvxq")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-1, -2)
+scale = Vector2(2, 2)
+texture = ExtResource("1_enqa1")

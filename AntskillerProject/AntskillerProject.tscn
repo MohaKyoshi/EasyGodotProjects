@@ -1,0 +1,73 @@
+[gd_scene load_steps=4 format=3 uid="uid://bgld0ctlg5542"]
+
+[ext_resource type="Script" uid="uid://cjv5w7dfea4pm" path="res://AntskillerProject/Scripts/AntSpawner.gd" id="1_pjo0c"]
+[ext_resource type="Texture2D" uid="uid://hbf1m0xsshg1" path="res://AntskillerProject/Textures/background.png" id="1_uw24o"]
+
+[sub_resource type="GDScript" id="GDScript_gw8in"]
+script/source = "extends Control
+
+@export var score:int = 0
+"
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_pjo0c")
+
+[node name="bg" type="Panel" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 3840.0
+offset_bottom = 2160.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+metadata/_edit_lock_ = true
+
+[node name="bgImage" type="TextureRect" parent="bg"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+offset_right = 1280.0
+offset_bottom = 720.0
+scale = Vector2(3, 3)
+mouse_filter = 2
+texture = ExtResource("1_uw24o")
+stretch_mode = 1
+metadata/_edit_lock_ = true
+
+[node name="Score" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 796.0
+offset_bottom = 311.0
+script = SubResource("GDScript_gw8in")
+
+[node name="Label" type="Label" parent="Score"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 132.99998
+offset_top = 116.99999
+offset_right = 306.0
+offset_bottom = 186.0
+theme_override_font_sizes/font_size = 50
+text = "Score : "
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="scoreValue" type="Label" parent="Score"]
+layout_mode = 0
+offset_left = 300.0
+offset_top = 123.0
+offset_right = 1098.0
+offset_bottom = 192.0
+theme_override_font_sizes/font_size = 50
+text = "0"
+
+[node name="TimeSpawn" type="Timer" parent="."]
+autostart = true
+
+[node name="AntsContainer" type="Node2D" parent="."]
+
+[connection signal="timeout" from="TimeSpawn" to="." method="_on_time_spawn_timeout"]

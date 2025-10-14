@@ -1,0 +1,50 @@
+[gd_scene load_steps=7 format=3 uid="uid://dvsiwq7l1spmq"]
+
+[ext_resource type="Texture2D" uid="uid://bv71gk7mt7rk2" path="res://AntskillerProject/Textures/ant/ant1.png" id="1_t5muw"]
+[ext_resource type="Script" uid="uid://qao3lmoetp8v" path="res://AntskillerProject/Scripts/AntAI.gd" id="1_xj6md"]
+[ext_resource type="Texture2D" uid="uid://wfctrgsmc457" path="res://AntskillerProject/Textures/ant/ant2.png" id="2_xj6md"]
+[ext_resource type="Texture2D" uid="uid://dahvbkegf7fdh" path="res://AntskillerProject/Textures/ant/ant3.png" id="3_mua1c"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xj6md"]
+radius = 20.0
+height = 120.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_45iuw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_t5muw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_xj6md")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_mua1c")
+}],
+"loop": true,
+"name": &"AntmovementAnimation",
+"speed": 5.0
+}]
+
+[node name="Ant" type="Area2D"]
+script = ExtResource("1_xj6md")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_xj6md")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+rotation = 1.5707964
+scale = Vector2(5, 5)
+sprite_frames = SubResource("SpriteFrames_45iuw")
+animation = &"AntmovementAnimation"
+frame_progress = 0.14541459
+speed_scale = 1.5
+
+[node name="RotationTime" type="Timer" parent="."]
+wait_time = 0.5
+autostart = true
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]
+[connection signal="timeout" from="RotationTime" to="." method="_on_rotation_time_timeout"]
